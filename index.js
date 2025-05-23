@@ -35,11 +35,21 @@ async function run() {
     })
     app.get('/plants/:id', async (req, res) => {
       const id = req.params.id;
-      const query = {_id: new ObjectId(id)}
+      const query = { _id: new ObjectId(id) }
       const result = await plantsCollection.findOne(query);
       res.send(result);
 
     })
+
+    app.put('/plants/:id', async (req, res) => {
+      const id = req.params.id;
+      const updatedPlant = req.body;
+      const result = await plantsCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: updatedPlant }
+      );
+      res.send(result);
+    });
 
     app.post('/plants', async (req, res) => {
       const plantData = req.body;
@@ -47,7 +57,7 @@ async function run() {
       const result = await plantsCollection.insertOne(plantData);
       res.send(result);
 
-     
+
     })
 
 
