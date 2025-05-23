@@ -43,13 +43,14 @@ async function run() {
 
     app.put('/plants/:id', async (req, res) => {
       const id = req.params.id;
-      const updatedPlant = req.body;
+      const updateData = req.body;
       const result = await plantsCollection.updateOne(
         { _id: new ObjectId(id) },
-        { $set: updatedPlant }
+        { $set: updateData }
       );
       res.send(result);
     });
+
 
     app.post('/plants', async (req, res) => {
       const plantData = req.body;
@@ -58,6 +59,11 @@ async function run() {
       res.send(result);
 
 
+    })
+    app.delete('/plants/:id', async (req, res) => {
+      const id = req.params.id;
+      const result = await plantsCollection.deleteOne({ _id: new ObjectId(id) });
+      res.send(result);
     })
 
 
